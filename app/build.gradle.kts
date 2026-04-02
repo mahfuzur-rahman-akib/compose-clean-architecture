@@ -70,6 +70,7 @@ dependencies {
     implementation(libs.voyager.bottomSheetNavigator)
     implementation(libs.voyager.tabNavigator)
     implementation(libs.voyager.transitions)
+    implementation(libs.voyager.koin)
 
     // Network Calling
     implementation(libs.gson)

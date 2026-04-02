@@ -2,6 +2,9 @@ package com.example.compose_clean_architecture.presentation.screens.user.viewMod
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import cafe.adriel.voyager.core.model.ScreenModel
+import cafe.adriel.voyager.core.model.screenModelScope
+import com.example.compose_clean_architecture.core.state_status.BaseStatus
 import com.example.compose_clean_architecture.domain.entity.UserEntity
 import com.example.compose_clean_architecture.domain.use_cases.GetUserListUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,21 +17,22 @@ import org.koin.core.annotation.Factory
 @Factory
 class UserListViewModel(
     private val getUserListUseCase: GetUserListUseCase
-) : ViewModel() {
+) : ScreenModel {
 
     private val _state = MutableStateFlow(UserListState())
     val state: StateFlow<UserListState> = _state.asStateFlow()
 
     fun loadUsers() {
-
-        viewModelScope.launch {
-            _state.update { it.copy(isLoading = true, error = null) }
+        screenModelScope.launch {
+            _state.update { it.copy(status = BaseStatus.Loading) }
             try {
                 val users = getUserListUseCase.execute()
-                _state.update { it.copy(isLoading = false, users = users) }
+                _state.update { it.copy(status = BaseStatus.Success(users)) }
             } catch (e: Exception) {
-                _state.update { it.copy(isLoading = false, error = e.message) }
+                _state.update { it.copy(status = BaseStatus.Failure(e.message ?: "Unknown Error")) }
             }
         }
     }
 }
+
+
