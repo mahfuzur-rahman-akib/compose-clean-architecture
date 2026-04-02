@@ -13,7 +13,7 @@ import cafe.adriel.voyager.koin.koinScreenModel
 import com.example.compose_clean_architecture.core.error.ErrorLocalization
 import com.example.compose_clean_architecture.core.state_status.BaseStatus
 import com.example.compose_clean_architecture.domain.entity.UserEntity
-import com.example.compose_clean_architecture.presentation.components.AppTexts
+import com.example.compose_clean_architecture.presentation.components.AppText
 import com.example.compose_clean_architecture.presentation.screens.user.components.UserList
 import com.example.compose_clean_architecture.presentation.screens.user.viewModel.UserListViewModel
 
@@ -28,7 +28,7 @@ class UserListScreen : Screen {
         Scaffold(
             topBar = {
                 TopAppBar(title = {
-                    AppTexts.TitleMedium(text = "User List")
+                    AppText.TitleMedium(text = "User List")
                 })
             }) { padding ->
             Box(
@@ -41,8 +41,8 @@ class UserListScreen : Screen {
                         modifier = Modifier.align(Alignment.Center)
                     )
 
-                    is BaseStatus.Failure -> AppTexts.BodyLarge(
-                        text = ErrorLocalization().getMessage(status.error),
+                    is BaseStatus.Failure -> AppText.BodyLarge(
+                        text = ErrorLocalization().getString(status.error),
                         color = MaterialTheme.colorScheme.error,
                         modifier = Modifier.align(Alignment.Center)
                     )

@@ -11,7 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.compose_clean_architecture.domain.entity.UserEntity
-import com.example.compose_clean_architecture.presentation.components.AppTexts
+import com.example.compose_clean_architecture.presentation.components.AppText
 
 @Composable
 fun UserList(users: List<UserEntity>) {
@@ -23,10 +23,10 @@ fun UserList(users: List<UserEntity>) {
                     .padding(8.dp)
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    AppTexts.TitleMedium(text = user.name)
-                    AppTexts.BodyLarge(text = user.email)
-                    AppTexts.BodyLarge(
-                        text = "${user.city}, ${user.address}",
+                    AppText.TitleMedium(user.name)
+                    AppText.BodyLarge(user.email)
+                    AppText.BodyLarge(
+                        "${user.city}, ${user.address}",
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
