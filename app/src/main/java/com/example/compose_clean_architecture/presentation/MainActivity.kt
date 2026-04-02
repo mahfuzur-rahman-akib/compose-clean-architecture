@@ -1,4 +1,4 @@
-package com.example.compose_clean_architecture
+package com.example.compose_clean_architecture.presentation
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -8,6 +8,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
+import cafe.adriel.voyager.navigator.Navigator
+import com.example.compose_clean_architecture.presentation.screens.HomeScreen
 import com.example.compose_clean_architecture.ui.theme.ComposecleanarchitectureTheme
 
 class MainActivity : ComponentActivity() {
@@ -15,13 +17,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             ComposecleanarchitectureTheme {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background,
-
-                ) {
-                  Text("Welcome")
-                }
+                Navigator(HomeScreen())
             }
         }
     }

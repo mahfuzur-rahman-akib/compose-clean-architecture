@@ -37,6 +37,8 @@ android {
 }
 
 dependencies {
+
+    // Default
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
@@ -60,9 +62,17 @@ dependencies {
     implementation(libs.koin.annotations)
     implementation(libs.koin.androidx.compose)
     implementation(libs.koin.android)
-    // Koin Annotations KSP Compiler
     ksp(libs.koin.ksp.compiler)
 
+    // Navigation
+    implementation(libs.voyager.navigator)
+    implementation(libs.voyager.screenModel)
+    implementation(libs.voyager.bottomSheetNavigator)
+    implementation(libs.voyager.tabNavigator)
+    implementation(libs.voyager.transitions)
+
+
+    // Network Calling
     implementation(libs.gson)
 
 }
