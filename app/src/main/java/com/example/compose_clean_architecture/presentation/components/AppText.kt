@@ -75,7 +75,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = null,
         style: TextStyle = MaterialTheme.typography.displayLarge
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -97,7 +97,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = FontWeight.Bold,
         style: TextStyle = MaterialTheme.typography.displayLarge
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -119,7 +119,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = null,
         style: TextStyle = MaterialTheme.typography.displayMedium
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -141,7 +141,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = FontWeight.Bold,
         style: TextStyle = MaterialTheme.typography.displayMedium
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -163,7 +163,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = null,
         style: TextStyle = MaterialTheme.typography.displaySmall
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -185,7 +185,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = FontWeight.Bold,
         style: TextStyle = MaterialTheme.typography.displaySmall
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -208,7 +208,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = null,
         style: TextStyle = MaterialTheme.typography.headlineLarge
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -230,7 +230,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = FontWeight.Bold,
         style: TextStyle = MaterialTheme.typography.headlineLarge
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -252,7 +252,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = null,
         style: TextStyle = MaterialTheme.typography.headlineMedium
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -274,7 +274,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = FontWeight.Bold,
         style: TextStyle = MaterialTheme.typography.headlineMedium
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -296,7 +296,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = null,
         style: TextStyle = MaterialTheme.typography.headlineSmall
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -318,7 +318,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = FontWeight.Bold,
         style: TextStyle = MaterialTheme.typography.headlineSmall
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -341,7 +341,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = null,
         style: TextStyle = MaterialTheme.typography.titleLarge
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -363,7 +363,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = FontWeight.Bold,
         style: TextStyle = MaterialTheme.typography.titleLarge
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -385,7 +385,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = null,
         style: TextStyle = MaterialTheme.typography.titleMedium
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -407,7 +407,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = FontWeight.Bold,
         style: TextStyle = MaterialTheme.typography.titleMedium
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -429,7 +429,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = null,
         style: TextStyle = MaterialTheme.typography.titleSmall
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -451,7 +451,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = FontWeight.Bold,
         style: TextStyle = MaterialTheme.typography.titleSmall
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -474,7 +474,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = null,
         style: TextStyle = MaterialTheme.typography.labelLarge
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -496,7 +496,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = FontWeight.Bold,
         style: TextStyle = MaterialTheme.typography.labelLarge
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -518,7 +518,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = null,
         style: TextStyle = MaterialTheme.typography.labelMedium
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -540,7 +540,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = FontWeight.Bold,
         style: TextStyle = MaterialTheme.typography.labelMedium
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -562,7 +562,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = null,
         style: TextStyle = MaterialTheme.typography.labelSmall
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -584,7 +584,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = FontWeight.Bold,
         style: TextStyle = MaterialTheme.typography.labelSmall
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -607,7 +607,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = null,
         style: TextStyle = MaterialTheme.typography.bodyLarge
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -629,7 +629,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = FontWeight.Bold,
         style: TextStyle = MaterialTheme.typography.bodyLarge
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -651,7 +651,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = null,
         style: TextStyle = MaterialTheme.typography.bodyMedium
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -673,7 +673,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = FontWeight.Bold,
         style: TextStyle = MaterialTheme.typography.bodyMedium
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -695,7 +695,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = null,
         style: TextStyle = MaterialTheme.typography.bodySmall
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
@@ -717,7 +717,7 @@ object AppText {
         maxLines: Int = Int.MAX_VALUE,
         fontWeight: FontWeight? = FontWeight.Bold,
         style: TextStyle = MaterialTheme.typography.bodySmall
-    ) = com.example.compose_clean_architecture.presentation.components.AppText(
+    ) = AppText(
         text,
         modifier,
         color,
