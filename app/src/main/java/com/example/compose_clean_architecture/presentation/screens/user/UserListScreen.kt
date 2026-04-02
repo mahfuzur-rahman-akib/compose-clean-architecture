@@ -10,6 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.koin.koinScreenModel
+import com.example.compose_clean_architecture.core.error.ErrorLocalization
 import com.example.compose_clean_architecture.core.state_status.BaseStatus
 import com.example.compose_clean_architecture.domain.entity.UserEntity
 import com.example.compose_clean_architecture.presentation.components.AppTexts
@@ -20,12 +21,15 @@ class UserListScreen : Screen {
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     override fun Content() {
+        // Use koinScreenModel for Voyager + Koin integration
         val viewModel: UserListViewModel = koinScreenModel()
         val state by viewModel.state.collectAsState()
 
         Scaffold(
             topBar = {
-                TopAppBar(title = { AppTexts.TitleMedium(text = "User List") })
+                TopAppBar(title = {
+                    AppTexts.TitleMedium(text = "User List")
+                })
             }) { padding ->
             Box(
                 modifier = Modifier
@@ -34,18 +38,23 @@ class UserListScreen : Screen {
             ) {
                 when (val status = state.status) {
                     is BaseStatus.Loading -> CircularProgressIndicator(
-                        modifier = Modifier.align(
-                            Alignment.Center
-                        )
+                        modifier = Modifier.align(Alignment.Center)
                     )
 
                     is BaseStatus.Failure -> AppTexts.BodyLarge(
-                        text = status.message,
+                        text = ErrorLocalization().getMessage(status.error),
                         color = MaterialTheme.colorScheme.error,
                         modifier = Modifier.align(Alignment.Center)
                     )
 
-                    is BaseStatus.Success<List<UserEntity>> -> UserList(status.data)
+                    is BaseStatus.Success -> {
+                        // Smart cast will work here if type is specified in status
+                        val users = status.data as? List<UserEntity>
+                        if (users != null) {
+                            UserList(users = users)
+                        }
+                    }
+
                     else -> {}
                 }
             }

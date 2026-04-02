@@ -1,11 +1,9 @@
 package com.example.compose_clean_architecture.presentation.screens.user.viewModel
 
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import cafe.adriel.voyager.core.model.ScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
+import com.example.compose_clean_architecture.core.error.ResponseError
 import com.example.compose_clean_architecture.core.state_status.BaseStatus
-import com.example.compose_clean_architecture.domain.entity.UserEntity
 import com.example.compose_clean_architecture.domain.use_cases.GetUserListUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -29,10 +27,8 @@ class UserListViewModel(
                 val users = getUserListUseCase.execute()
                 _state.update { it.copy(status = BaseStatus.Success(users)) }
             } catch (e: Exception) {
-                _state.update { it.copy(status = BaseStatus.Failure(e.message ?: "Unknown Error")) }
+                _state.update { it.copy(status = BaseStatus.Failure(ResponseError.from(e))) }
             }
         }
     }
 }
-
-

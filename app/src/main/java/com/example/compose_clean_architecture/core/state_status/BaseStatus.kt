@@ -1,5 +1,7 @@
 package com.example.compose_clean_architecture.core.state_status
 
+import com.example.compose_clean_architecture.core.error.ResponseError
+
 sealed class BaseStatus<out T> {
     object Initial : BaseStatus<Nothing>()
     object Loading : BaseStatus<Nothing>()
@@ -7,7 +9,7 @@ sealed class BaseStatus<out T> {
     object Valid : BaseStatus<Nothing>()
     object Invalid : BaseStatus<Nothing>()
     object ButtonClicked : BaseStatus<Nothing>()
-    data class Failure(val message: String, val exception: Throwable? = null) : BaseStatus<Nothing>()
+    data class Failure(val error: ResponseError) : BaseStatus<Nothing>()
 
     val isInitial: Boolean get() = this is Initial
     val isLoading: Boolean get() = this is Loading
