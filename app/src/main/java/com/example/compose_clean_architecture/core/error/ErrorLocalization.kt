@@ -1,6 +1,6 @@
 package com.example.compose_clean_architecture.core.error
 
-class ErrorLocalization {
+object ErrorLocalization {
     fun getString(error: ResponseError): String {
         return when (error) {
             is ResponseError.BadResponse -> "Bad request. Please check your input and try again."

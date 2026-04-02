@@ -43,7 +43,7 @@ class UserListScreen : Screen {
                     )
 
                     is BaseStatus.Failure -> AppText.BodyLarge(
-                        ErrorLocalization().getString(status.error),
+                        ErrorLocalization.getString(status.error),
                         color = MaterialTheme.colorScheme.error,
                         modifier = Modifier.align(Alignment.Center)
                     )
