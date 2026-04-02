@@ -10,6 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.koin.koinScreenModel
+import com.example.compose_clean_architecture.core.constants.AppConstant
 import com.example.compose_clean_architecture.core.error.ErrorLocalization
 import com.example.compose_clean_architecture.core.state_status.BaseStatus
 import com.example.compose_clean_architecture.domain.entity.UserEntity
@@ -28,7 +29,7 @@ class UserListScreen : Screen {
         Scaffold(
             topBar = {
                 TopAppBar(title = {
-                    AppText.TitleMedium(text = "User List")
+                    AppText.TitleMedium("User List")
                 })
             }) { padding ->
             Box(
@@ -42,7 +43,7 @@ class UserListScreen : Screen {
                     )
 
                     is BaseStatus.Failure -> AppText.BodyLarge(
-                        text = ErrorLocalization().getString(status.error),
+                        ErrorLocalization().getString(status.error),
                         color = MaterialTheme.colorScheme.error,
                         modifier = Modifier.align(Alignment.Center)
                     )
@@ -51,7 +52,9 @@ class UserListScreen : Screen {
                         // Smart cast will work here if type is specified in status
                         val users = status.data as? List<UserEntity>
                         if (users != null) {
-                            UserList(users = users)
+                            Column(modifier = Modifier.padding(horizontal = AppConstant.horizontalGap16)) {
+                                UserList(users = users)
+                            }
                         }
                     }
 
