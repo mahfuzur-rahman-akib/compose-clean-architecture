@@ -26,7 +26,7 @@ fun getDeviceType(): DeviceType {
     return when (windowSize) {
         WindowWidthSizeClass.Compact -> DeviceType.MOBILE
         WindowWidthSizeClass.Medium -> DeviceType.TABLET
-        WindowWidthSizeClass.Expanded if width < 1200 -> DeviceType.TABLET
+        WindowWidthSizeClass.Expanded if width <= 1280 -> DeviceType.TABLET
         WindowWidthSizeClass.Expanded -> DeviceType.DESKTOP
         else -> DeviceType.MOBILE
     }
