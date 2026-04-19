@@ -13,7 +13,6 @@ import com.example.compose_clean_architecture.core.constants.AppConstant
 import com.example.compose_clean_architecture.core.constants.AppScreen
 import com.example.compose_clean_architecture.core.error.ErrorLocalization
 import com.example.compose_clean_architecture.core.preview.PreviewAllDevices
-import com.example.compose_clean_architecture.core.preview.PreviewMobile
 import com.example.compose_clean_architecture.core.state_status.BaseStatus
 import com.example.compose_clean_architecture.domain.entity.UserEntity
 import com.example.compose_clean_architecture.presentation.components.AppText
@@ -26,10 +25,26 @@ class UserListScreen : AppScreen {
 
     @Composable
     override fun BuildCompact() {
+        UserListLayout(columns = 1)
+    }
+
+    @Composable
+    override fun BuildTablet() {
+        UserListLayout(columns = 2)
+    }
+
+    @Composable
+    override fun BuildDesktop() {
+        UserListLayout(columns = 3)
+    }
+
+    @Composable
+    private fun UserListLayout(columns: Int) {
         val viewModel: UserListViewModel = koinScreenModel()
         val state by viewModel.state.collectAsState()
 
-        UserListContent(state = state)
+        UserListContent(state = state, columns = columns)
+
         LaunchedEffect(Unit) {
             viewModel.loadUsers()
         }
@@ -38,7 +53,7 @@ class UserListScreen : AppScreen {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun UserListContent(state: UserListState) {
+private fun UserListContent(state: UserListState, columns: Int) {
     Scaffold(
         topBar = {
             TopAppBar(title = {
@@ -64,9 +79,7 @@ private fun UserListContent(state: UserListState) {
                 is BaseStatus.Success -> {
                     val users = status.data as? List<UserEntity>
                     if (users != null) {
-                        Column(modifier = Modifier.padding(horizontal = AppConstant.horizontalGap16)) {
-                            UserList(users = users)
-                        }
+                        UserList(users = users, columns = columns)
                     }
                 }
 
@@ -99,10 +112,19 @@ private fun UserListScreenPreview() {
                             city = "Los Angeles",
                             latitude = 34.0522,
                             longitude = -118.2437
+                        ),
+                        UserEntity(
+                            name = "Bob Wilson",
+                            email = "bob@example.com",
+                            address = "789 Blvd",
+                            city = "Chicago",
+                            latitude = 41.8781,
+                            longitude = -87.6298
                         )
                     )
                 )
-            )
+            ),
+            columns = 1
         )
     }
 }
