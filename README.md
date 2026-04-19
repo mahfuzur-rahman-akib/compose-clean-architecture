@@ -114,6 +114,11 @@ When adding a new feature (e.g., "Product Details"):
        override fun BuildTablet() {
            // Provide tablet-specific layout here, or omit if identical to BuildCompact
        }
+
+       @Composable
+       override fun BuildDesktop() {
+           // Provide desktop-specific layout here, or omit if identical to BuildTablet
+       }
    }
    ```
 
