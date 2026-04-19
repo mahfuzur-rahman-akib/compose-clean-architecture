@@ -2,7 +2,9 @@
 
 A modern, scalable, and responsive Android application template built with Jetpack Compose using Clean Architecture and the MVI (Model-View-Intent) pattern.
 
-## 🛠️ Initial Setup (Git Hooks)
+## 🛠️ Git Workflow & Conventions
+
+### 1. Initial Setup (Git Hooks)
 
 Before making any commits, set up the git hooks to enforce code quality/conventions:
 
@@ -13,6 +15,28 @@ chmod +x ./setup.sh
 # Run the setup
 ./setup.sh
 ```
+
+### 2. Git Branch & Commit Conventions
+
+#### Branch Naming
+All branches must follow the format:
+- `feat/<feature-name>`
+- `fix/<bug-name>`
+- `refactor/<refactor-name>`
+- `chore/<task-name>`
+
+#### Commit Messages
+All commits should follow the Conventional Commit format:
+
+```text
+type: Short description (at least 3 characters)
+```
+
+**Allowed types:** `feat`, `fix`, `refactor`, `chore`, `docs`, `style`, `test`, `perf`, `ci`, `build`, `wip`, `revert`
+
+**Examples:**
+- `feat: add localization support`
+- `fix: correct padding on lunch card`
 
 ## 🚀 Tech Stack
 
