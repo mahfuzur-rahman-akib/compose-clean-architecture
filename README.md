@@ -2,6 +2,18 @@
 
 A modern, scalable, and responsive Android application template built with Jetpack Compose using Clean Architecture and the MVI (Model-View-Intent) pattern.
 
+## 🛠️ Initial Setup (Git Hooks)
+
+Before making any commits, set up the git hooks to enforce code quality/conventions:
+
+```bash
+# Make the script executable
+chmod +x ./setup.sh
+
+# Run the setup
+./setup.sh
+```
+
 ## 🚀 Tech Stack
 
 - **UI Framework**: [Jetpack Compose](https://developer.android.com/jetpack/compose)
