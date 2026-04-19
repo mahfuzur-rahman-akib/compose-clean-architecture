@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.koin.koinScreenModel
 import com.example.compose_clean_architecture.core.constants.AppConstant
+import com.example.compose_clean_architecture.core.constants.AppScreen
 import com.example.compose_clean_architecture.core.error.ErrorLocalization
 import com.example.compose_clean_architecture.core.state_status.BaseStatus
 import com.example.compose_clean_architecture.domain.entity.UserEntity
@@ -18,14 +19,13 @@ import com.example.compose_clean_architecture.presentation.components.AppText
 import com.example.compose_clean_architecture.presentation.screens.user.components.UserList
 import com.example.compose_clean_architecture.presentation.screens.user.viewModel.UserListViewModel
 
-class UserListScreen : Screen {
+class UserListScreen : AppScreen() {
+
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
-    override fun Content() {
-        // Use koinScreenModel for Voyager + Koin integration
+    override fun BuildCompact() {
         val viewModel: UserListViewModel = koinScreenModel()
         val state by viewModel.state.collectAsState()
-
         Scaffold(
             topBar = {
                 TopAppBar(title = {
@@ -49,7 +49,7 @@ class UserListScreen : Screen {
                     )
 
                     is BaseStatus.Success -> {
-                        // Smart cast will work here if type is specified in status
+
                         val users = status.data as? List<UserEntity>
                         if (users != null) {
                             Column(modifier = Modifier.padding(horizontal = AppConstant.horizontalGap16)) {
