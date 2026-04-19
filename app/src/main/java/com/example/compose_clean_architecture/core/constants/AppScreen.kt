@@ -7,7 +7,7 @@ import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.runtime.Composable
 import cafe.adriel.voyager.core.screen.Screen
 
-abstract class AppScreen : Screen {
+interface AppScreen : Screen {
 
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     @Composable
@@ -31,15 +31,15 @@ abstract class AppScreen : Screen {
     }
 
     @Composable
-    abstract fun BuildCompact()
+    fun BuildCompact()
 
     @Composable
-    open fun BuildTablet() {
+    fun BuildTablet() {
         BuildCompact()
     }
 
     @Composable
-    open fun BuildDesktop() {
+    fun BuildDesktop() {
         BuildTablet()
     }
 }

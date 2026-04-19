@@ -22,7 +22,7 @@ import com.example.compose_clean_architecture.presentation.screens.user.viewMode
 import com.example.compose_clean_architecture.presentation.screens.user.viewModel.UserListViewModel
 import com.example.compose_clean_architecture.ui.theme.ComposecleanarchitectureTheme
 
-class UserListScreen : AppScreen() {
+class UserListScreen : AppScreen {
 
     @Composable
     override fun BuildCompact() {
@@ -30,7 +30,6 @@ class UserListScreen : AppScreen() {
         val state by viewModel.state.collectAsState()
 
         UserListContent(state = state)
-
         LaunchedEffect(Unit) {
             viewModel.loadUsers()
         }
