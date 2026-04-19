@@ -1,4 +1,4 @@
-package com.example.compose_clean_architecture.core.preview
+package com.example.compose_clean_architecture.core.utils
 
 import androidx.compose.ui.tooling.preview.Devices
 import androidx.compose.ui.tooling.preview.Preview

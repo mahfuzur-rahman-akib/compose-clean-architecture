@@ -9,11 +9,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import cafe.adriel.voyager.koin.koinScreenModel
-import com.example.compose_clean_architecture.core.constants.AppConstant
-import com.example.compose_clean_architecture.core.constants.AppScreen
+import com.example.compose_clean_architecture.core.utils.AppScreen
 import com.example.compose_clean_architecture.core.error.ErrorLocalization
-import com.example.compose_clean_architecture.core.preview.PreviewAllDevices
+import com.example.compose_clean_architecture.core.utils.PreviewAllDevices
 import com.example.compose_clean_architecture.core.state_status.BaseStatus
+import com.example.compose_clean_architecture.core.utils.DeviceType
+import com.example.compose_clean_architecture.core.utils.getDeviceType
 import com.example.compose_clean_architecture.domain.entity.UserEntity
 import com.example.compose_clean_architecture.presentation.components.AppText
 import com.example.compose_clean_architecture.presentation.screens.user.components.UserList
@@ -92,6 +93,13 @@ private fun UserListContent(state: UserListState, columns: Int) {
 @PreviewAllDevices
 @Composable
 private fun UserListScreenPreview() {
+    val deviceType = getDeviceType()
+    val columns = when (deviceType) {
+        DeviceType.MOBILE -> 1
+        DeviceType.TABLET -> 2
+        DeviceType.DESKTOP -> 3
+    }
+
     ComposecleanarchitectureTheme {
         UserListContent(
             state = UserListState(
@@ -124,7 +132,7 @@ private fun UserListScreenPreview() {
                     )
                 )
             ),
-            columns = 1
+            columns = columns
         )
     }
 }
