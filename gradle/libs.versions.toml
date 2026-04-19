@@ -63,6 +63,9 @@ okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhtt
 okhttp-logging-interceptor = { group = "com.squareup.okhttp3", name = "logging-interceptor", version.ref = "okhttp" }
 gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
 
+# Responsive
+responsive = {module = "androidx.compose.material3:material3-window-size-class"}
+
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
