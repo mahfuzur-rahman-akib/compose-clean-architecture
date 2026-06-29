@@ -1,4 +1,4 @@
-package com.example.compose_clean_architecture.data.models
+package com.example.compose_clean_architecture.data.models.response
 
 import com.google.gson.annotations.SerializedName
 
