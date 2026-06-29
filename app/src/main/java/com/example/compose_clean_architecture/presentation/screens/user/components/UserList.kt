@@ -14,7 +14,7 @@ import cafe.adriel.voyager.navigator.currentOrThrow
 import com.example.compose_clean_architecture.core.constants.AppConstant
 import com.example.compose_clean_architecture.domain.entity.UserEntity
 import com.example.compose_clean_architecture.presentation.components.AppText
-import com.example.compose_clean_architecture.presentation.screens.userDetails.UserDetailsScreen
+import com.example.compose_clean_architecture.presentation.screens.user_details.UserDetailsScreen
 
 @Composable
 fun UserList(

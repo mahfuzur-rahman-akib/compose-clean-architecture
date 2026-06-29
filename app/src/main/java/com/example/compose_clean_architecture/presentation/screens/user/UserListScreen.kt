@@ -21,9 +21,8 @@ import com.example.compose_clean_architecture.core.utils.getDeviceType
 import com.example.compose_clean_architecture.domain.entity.UserEntity
 import com.example.compose_clean_architecture.presentation.components.AppText
 import com.example.compose_clean_architecture.presentation.screens.user.components.UserList
-import com.example.compose_clean_architecture.presentation.screens.userDetails.UserDetailsScreen
-import com.example.compose_clean_architecture.presentation.screens.user.viewModel.UserListState
-import com.example.compose_clean_architecture.presentation.screens.user.viewModel.UserListViewModel
+import com.example.compose_clean_architecture.presentation.screens.user.view_model.UserListState
+import com.example.compose_clean_architecture.presentation.screens.user.view_model.UserListViewModel
 import com.example.compose_clean_architecture.ui.theme.ComposecleanarchitectureTheme
 import org.koin.mp.KoinPlatform.getKoin
 
@@ -92,10 +91,8 @@ private fun UserListContent(state: UserListState, columns: Int, ) {
                 )
 
                 is BaseStatus.Success -> {
-                    val users = status.data as? List<UserEntity>
-                    if (users != null) {
-                        UserList(users = users, columns = columns,)
-                    }
+                    val users = status.data
+                    UserList(users = users, columns = columns,)
                 }
 
                 else -> {}

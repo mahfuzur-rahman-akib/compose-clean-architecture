@@ -1,4 +1,4 @@
-package com.example.compose_clean_architecture.presentation.screens.userDetails
+package com.example.compose_clean_architecture.presentation.screens.user_details
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
