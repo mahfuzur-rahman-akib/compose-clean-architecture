@@ -21,6 +21,7 @@ import com.example.compose_clean_architecture.core.utils.getDeviceType
 import com.example.compose_clean_architecture.domain.entity.UserEntity
 import com.example.compose_clean_architecture.presentation.components.AppText
 import com.example.compose_clean_architecture.presentation.screens.user.components.UserList
+import com.example.compose_clean_architecture.presentation.screens.userDetails.UserDetailsScreen
 import com.example.compose_clean_architecture.presentation.screens.user.viewModel.UserListState
 import com.example.compose_clean_architecture.presentation.screens.user.viewModel.UserListViewModel
 import com.example.compose_clean_architecture.ui.theme.ComposecleanarchitectureTheme
@@ -52,17 +53,22 @@ class UserListScreen : AppScreen {
         }
         val state by viewModel.state.collectAsState()
 
-        UserListContent(state = state, columns = columns)
+        UserListContent(
+            state = state,
+            columns = columns,
+        )
 
         LaunchedEffect(Unit) {
-            viewModel.loadUsers()
+            if (state.status is BaseStatus.Initial) {
+                viewModel.loadUsers()
+            }
         }
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun UserListContent(state: UserListState, columns: Int) {
+private fun UserListContent(state: UserListState, columns: Int, ) {
     Scaffold(
         topBar = {
             TopAppBar(title = {
@@ -88,7 +94,7 @@ private fun UserListContent(state: UserListState, columns: Int) {
                 is BaseStatus.Success -> {
                     val users = status.data as? List<UserEntity>
                     if (users != null) {
-                        UserList(users = users, columns = columns)
+                        UserList(users = users, columns = columns,)
                     }
                 }
 

@@ -7,4 +7,4 @@ data class UserEntity(
     val city: String,
     val latitude: Double,
     val longitude: Double,
-)
+) : java.io.Serializable
