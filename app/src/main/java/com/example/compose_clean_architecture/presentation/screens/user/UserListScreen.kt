@@ -8,7 +8,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import cafe.adriel.voyager.koin.koinScreenModel
+import cafe.adriel.voyager.core.model.rememberNavigatorScreenModel
+
+import cafe.adriel.voyager.navigator.LocalNavigator
+import cafe.adriel.voyager.navigator.currentOrThrow
 import com.example.compose_clean_architecture.core.utils.AppScreen
 import com.example.compose_clean_architecture.core.error.ErrorLocalization
 import com.example.compose_clean_architecture.core.utils.PreviewAllDevices
@@ -21,6 +24,8 @@ import com.example.compose_clean_architecture.presentation.screens.user.componen
 import com.example.compose_clean_architecture.presentation.screens.user.viewModel.UserListState
 import com.example.compose_clean_architecture.presentation.screens.user.viewModel.UserListViewModel
 import com.example.compose_clean_architecture.ui.theme.ComposecleanarchitectureTheme
+import org.koin.mp.KoinPlatform.getKoin
+
 
 class UserListScreen : AppScreen {
 
@@ -41,7 +46,10 @@ class UserListScreen : AppScreen {
 
     @Composable
     private fun UserListLayout(columns: Int) {
-        val viewModel: UserListViewModel = koinScreenModel()
+        val navigator = LocalNavigator.currentOrThrow
+        val viewModel = navigator.rememberNavigatorScreenModel {
+            getKoin().get<UserListViewModel>()
+        }
         val state by viewModel.state.collectAsState()
 
         UserListContent(state = state, columns = columns)
