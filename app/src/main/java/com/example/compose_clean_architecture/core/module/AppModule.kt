@@ -3,6 +3,7 @@ package com.example.compose_clean_architecture.core.module
 import com.example.compose_clean_architecture.data.data_source.UserRemoteDataSource
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
+import com.google.gson.Strictness
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import org.koin.core.annotation.ComponentScan
@@ -18,7 +19,7 @@ class AppModule {
     @Single
     fun provideGson(): Gson {
         return GsonBuilder()
-            .setLenient()
+            .setStrictness(Strictness.LENIENT)
             .create()
     }
 

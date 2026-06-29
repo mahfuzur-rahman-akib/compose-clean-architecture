@@ -5,7 +5,7 @@ import com.example.compose_clean_architecture.domain.entity.UserEntity
 import com.example.compose_clean_architecture.domain.repository.UserRepository
 import org.koin.core.annotation.Single
 
-@Single
+@Single(binds = [UserRepository::class])
 class UserRepositoryImpl(
     private val userRemoteDataSource: UserRemoteDataSource
 ) : UserRepository {
