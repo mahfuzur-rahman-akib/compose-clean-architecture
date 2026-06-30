@@ -1,6 +1,6 @@
 package com.example.compose_clean_architecture.data.data_source
 
-import com.example.compose_clean_architecture.data.models.UserResponseModel
+import com.example.compose_clean_architecture.data.models.response.UserResponseModel
 import retrofit2.http.GET
 
 interface UserRemoteDataSource {

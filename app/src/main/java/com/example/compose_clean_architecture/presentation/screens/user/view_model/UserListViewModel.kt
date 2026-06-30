@@ -1,4 +1,4 @@
-package com.example.compose_clean_architecture.presentation.screens.user.viewModel
+package com.example.compose_clean_architecture.presentation.screens.user.view_model
 
 import cafe.adriel.voyager.core.model.ScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope

@@ -9,15 +9,19 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import cafe.adriel.voyager.navigator.LocalNavigator
+import cafe.adriel.voyager.navigator.currentOrThrow
 import com.example.compose_clean_architecture.core.constants.AppConstant
 import com.example.compose_clean_architecture.domain.entity.UserEntity
 import com.example.compose_clean_architecture.presentation.components.AppText
+import com.example.compose_clean_architecture.presentation.screens.user_details.UserDetailsScreen
 
 @Composable
 fun UserList(
     users: List<UserEntity>,
-    columns: Int = 1
+    columns: Int = 1,
 ) {
+    val navigator = LocalNavigator.currentOrThrow
     LazyVerticalGrid(
         columns = GridCells.Fixed(columns),
         contentPadding = PaddingValues(AppConstant.horizontalGap16),
@@ -25,6 +29,7 @@ fun UserList(
     ) {
         items(users) { user ->
             Card(
+                onClick = { navigator.push(UserDetailsScreen(user)) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(AppConstant.horizontalGap8),
