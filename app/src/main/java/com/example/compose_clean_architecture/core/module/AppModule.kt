@@ -1,5 +1,6 @@
 package com.example.compose_clean_architecture.core.module
 
+import com.example.compose_clean_architecture.data.data_source.PostRemoteDataSource
 import com.example.compose_clean_architecture.data.data_source.UserRemoteDataSource
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
@@ -45,5 +46,10 @@ class AppModule {
     @Single
     fun provideUserRemoteDataSource(retrofit: Retrofit): UserRemoteDataSource {
         return retrofit.create(UserRemoteDataSource::class.java)
+    }
+
+    @Single
+    fun providePostRemoteDataSource(retrofit: Retrofit): PostRemoteDataSource {
+        return retrofit.create(PostRemoteDataSource::class.java)
     }
 }

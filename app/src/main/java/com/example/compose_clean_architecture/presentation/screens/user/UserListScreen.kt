@@ -1,7 +1,18 @@
 package com.example.compose_clean_architecture.presentation.screens.user
 
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Widgets
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -9,23 +20,24 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import cafe.adriel.voyager.core.model.rememberNavigatorScreenModel
-
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
-import com.example.compose_clean_architecture.core.utils.AppScreen
 import com.example.compose_clean_architecture.core.error.ErrorLocalization
-import com.example.compose_clean_architecture.core.utils.PreviewAllDevices
 import com.example.compose_clean_architecture.core.state_status.BaseStatus
+import com.example.compose_clean_architecture.core.utils.AppScreen
 import com.example.compose_clean_architecture.core.utils.DeviceType
+import com.example.compose_clean_architecture.core.utils.PreviewAllDevices
 import com.example.compose_clean_architecture.core.utils.getDeviceType
 import com.example.compose_clean_architecture.domain.entity.UserEntity
 import com.example.compose_clean_architecture.presentation.components.AppText
+import com.example.compose_clean_architecture.presentation.screens.post.CreatePostScreen
+import com.example.compose_clean_architecture.presentation.screens.showcase.ComponentShowcaseScreen
 import com.example.compose_clean_architecture.presentation.screens.user.components.UserList
 import com.example.compose_clean_architecture.presentation.screens.user.view_model.UserListState
 import com.example.compose_clean_architecture.presentation.screens.user.view_model.UserListViewModel
+import com.example.compose_clean_architecture.presentation.widgets.app_bar.CustomAppBar
 import com.example.compose_clean_architecture.ui.theme.ComposecleanarchitectureTheme
 import org.koin.mp.KoinPlatform.getKoin
-
 
 class UserListScreen : AppScreen {
 
@@ -55,6 +67,8 @@ class UserListScreen : AppScreen {
         UserListContent(
             state = state,
             columns = columns,
+            onOpenShowcase = { navigator.push(ComponentShowcaseScreen()) },
+            onCreatePost = { navigator.push(CreatePostScreen()) }
         )
 
         LaunchedEffect(Unit) {
@@ -65,15 +79,36 @@ class UserListScreen : AppScreen {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun UserListContent(state: UserListState, columns: Int, ) {
+private fun UserListContent(
+    state: UserListState,
+    columns: Int,
+    onOpenShowcase: (() -> Unit)? = null,
+    onCreatePost: (() -> Unit)? = null
+) {
     Scaffold(
         topBar = {
-            TopAppBar(title = {
-                AppText.TitleMedium("User List")
-            })
-        }) { padding ->
+            CustomAppBar(
+                title = "User List",
+                actions = {
+                    IconButton(onClick = { onOpenShowcase?.invoke() }) {
+                        Icon(
+                            imageVector = Icons.Default.Widgets,
+                            contentDescription = "Component Showcase",
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
+            )
+        },
+        floatingActionButton = {
+            ExtendedFloatingActionButton(
+                onClick = { onCreatePost?.invoke() },
+                icon = { Icon(Icons.AutoMirrored.Filled.Send, contentDescription = "Create Post") },
+                text = { AppText.BodyMediumBold("Create Post (POST API)") }
+            )
+        }
+    ) { padding ->
         Box(
             modifier = Modifier
                 .padding(padding)
@@ -92,7 +127,7 @@ private fun UserListContent(state: UserListState, columns: Int, ) {
 
                 is BaseStatus.Success -> {
                     val users = status.data
-                    UserList(users = users, columns = columns,)
+                    UserList(users = users, columns = columns)
                 }
 
                 else -> {}
